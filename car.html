@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>車の新車情報を1分で｜公式価格の見分け方つき</title>
+<meta name="description" content="新型車の発表・発売ニュースを1分で。公式価格と予想価格の見分け方、車記事の読み方を理系大学生が分かりやすくまとめました。">
+<link rel="canonical" href="https://rikersan.github.io/shukatsu-template/car.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="車の新車情報を1分で｜公式価格の見分け方つき">
+<meta property="og:description" content="新型車の発表・発売ニュースを1分で。公式価格と予想価格の見分け方、車記事の読み方を理系大学生が分かりやすくまとめました。">
+<meta property="og:url" content="https://rikersan.github.io/shukatsu-template/car.html">
+<meta property="og:image" content="https://images.pexels.com/photos/1128527/pexels-photo-1128527.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#211e18;--sub:#5b554a;--paper:#f7f2e8;--card:#fffdf8;--navy:#1d2a3a;--gold:#a87b14;--goldbg:#f3e5c3;--line:#e2d7bf;--green:#2e5e4e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.topwrap{position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(30,25,10,.12)}
+.adbar{position:relative;background:#c9a227;color:#111;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 46px 9px 14px;font-size:14px;font-weight:700;text-align:center;line-height:1.5}
+.adbar a{color:#111}
+.prtag{background:#111;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;letter-spacing:.1em}
+.adbar button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#111;padding:8px 12px;font-size:17px;cursor:pointer}
+nav.topnav{background:var(--navy);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav.topnav::-webkit-scrollbar{display:none}
+nav.topnav a{flex:none;color:#f3efe4;text-decoration:none;font-size:13.5px;font-weight:700;padding:7px 13px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+nav.topnav a.brand{border-color:#c9a227;color:#e8c96a}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero>img{width:100%;height:min(58vw,440px);object-fit:cover;opacity:.5}
+.hero .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;max-width:900px;margin:auto;padding:26px 22px}
+.kicker{color:#e8c96a;letter-spacing:.2em;font-size:12.5px;font-weight:700}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(30px,7vw,52px);line-height:1.28;margin:6px 0 8px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.hero p{margin:0 0 14px;max-width:36em;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.94);color:var(--navy);font-weight:800;font-size:13.5px;border-radius:999px;padding:6px 14px}
+.credit{font-size:11.5px;color:#8a8375;text-align:right;max-width:900px;margin:6px auto 0;padding:0 22px}
+.credit a{color:#8a8375}
+main{max-width:900px;margin:auto;padding:8px 18px 70px}
+.pr{font-size:13px;color:var(--sub)}
+h2.sec{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(21px,4.6vw,27px);color:var(--navy);margin:30px 0 6px}
+.lead{color:var(--sub);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.pcard .tag{align-self:flex-start;background:var(--goldbg);color:var(--gold);font-weight:800;font-size:12px;border-radius:999px;padding:3px 11px;margin-bottom:10px}
+.pcard h3{margin:0 0 6px;font-size:19px;color:var(--navy);line-height:1.5}
+.pcard p{margin:0 0 8px;color:var(--sub);font-size:14.5px;line-height:1.75}
+.pcard .warn{background:#faf5ea;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;color:var(--ink)}
+.pcard .warn b{color:var(--gold)}
+.pcard .spacer{flex:1}
+.pcard .price{font-size:13px;color:var(--sub);margin:12px 0 8px}
+a.btn{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:13px 30px;text-decoration:none;font-weight:800;font-size:15.5px;min-height:48px;text-align:center}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px;margin:26px 0}
+.steps{display:flex;align-items:stretch;flex-wrap:wrap;margin:14px 0}
+.step{flex:1 1 140px;background:#faf5ea;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.65}
+.step b{display:block;color:var(--green);font-size:13px}
+.arrow{align-self:center;padding:0 7px;color:var(--gold);font-weight:900;font-size:18px}
+@media(max-width:560px){.steps{flex-direction:column}.step{flex:none}.arrow{transform:rotate(90deg);padding:2px 0;margin:auto}}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+.faq summary{font-weight:800;cursor:pointer;color:var(--navy);padding:4px 0}
+.faq details p{margin:8px 0 4px;color:var(--sub)}
+.final{text-align:center;background:var(--goldbg);border-radius:16px;padding:30px 22px;margin:26px 0}
+.final h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--navy);margin:0 0 8px;font-size:clamp(21px,4.6vw,27px)}
+footer{max-width:900px;margin:auto;padding:0 22px 46px;color:var(--sub);font-size:13px;line-height:1.9}
+
+/* ハンバーガーメニュー（Apple風） */
+.navrow{display:flex;align-items:stretch;background:var(--navy)}
+.navrow nav.topnav{flex:1;min-width:0}
+.burger{flex:none;width:52px;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.18);cursor:pointer;display:grid;place-items:center;padding:0}
+.burger span{display:block;width:20px;height:2px;background:#f3efe4;margin:2.5px 0;border-radius:2px;transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-4.5px) rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:60;background:rgba(20,24,32,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer-panel{position:absolute;top:0;right:0;height:100%;width:min(84vw,340px);background:#141a24;color:#f3efe4;padding:64px 28px 32px;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto}
+.drawer.open .drawer-panel{transform:translateX(0)}
+.drawer-close{position:absolute;top:14px;right:14px;background:transparent;border:0;color:#f3efe4;font-size:26px;line-height:1;padding:10px 14px;cursor:pointer}
+.drawer-title{font-size:12px;letter-spacing:.22em;color:#c9a227;font-weight:800;margin:0 0 14px}
+.drawer a.dlink{display:block;color:#fff;text-decoration:none;font-size:21px;font-weight:800;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.14)}
+.drawer a.dlink small{display:block;font-size:13px;font-weight:400;color:#aeb8c6;margin-top:3px;line-height:1.6}
+.drawer a.dlink[aria-current="page"]{color:#e8c96a}
+.drawer-note{font-size:13px;color:#aeb8c6;margin-top:22px;line-height:1.8}
+body.menu-open{overflow:hidden}
+</style>
+</head>
+<body>
+<div class="topwrap">
+  <div class="adbar" id="adbar"><span class="prtag">PR</span><span>就活の全体像を掴む1冊『脇役さんの就活攻略書』</span><a href="https://www.amazon.co.jp/dp/4478121796?tag=ryuya0001-22" rel="nofollow sponsored">Amazonで見る</a><button aria-label="広告を閉じる" onclick="document.getElementById('adbar').remove()">×</button></div>
+  <div class="navrow"><nav class="topnav" aria-label="ページ内ナビ"><a href="index.html">就活テンプレ</a><a href="gadget.html">ガジェット</a><a href="car.html">車</a><a href="#read">読み方</a></nav><button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div>
+</div>
+
+<header class="hero" id="top">
+  <img src="https://images.pexels.com/photos/1128527/pexels-photo-1128527.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750" alt="緑の中の曲がりくねった道を走る車">
+  <div class="in">
+    <div class="kicker">CAR</div>
+    <h1>車の新車情報を<br>1分で</h1>
+    <p>新型車の発表や発売のニュースを、理系大学生の目線で1分で分かる形にまとめています。記事はnoteで毎日更新中です。</p>
+    <ul class="chips"><li>1分で読める</li><li>公式情報が元</li><li>価格の見分け方つき</li></ul>
+  </div>
+</header>
+<p class="credit">写真：<a href="https://www.pexels.com/photo/black-vehicle-on-road-near-green-leaf-plants-1128527/">Pexels</a></p>
+<main>
+<p class="pr">このページは車記事への入口です。価格や発売日は記事ごとに公式発表で確認しています。ここでは具体的な価格・発売日は断定しません。</p>
+<h2 class="sec" id="read">車記事の読み方</h2>
+<p class="lead">新車ニュースは、数字の出どころで意味が変わります。読むときはこの3つを見てください。</p>
+<div class="steps">
+  <div class="step"><b>STEP 1 公式価格か？</b>メーカー公式発表に価格が書いてある時だけ「公式価格」。書いていない時は「まだ公式発表なし」です</div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="step"><b>STEP 2 発売日か発表日か？</b>「発表」「先行披露」「発売」は全部ちがいます。買えるのは発売からです</div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="step"><b>STEP 3 日本で買えるか？</b>海外発売の車は、日本導入が決まっていないことがあります</div>
+</div>
+<section class="box">
+  <h2 class="sec" style="margin-top:0">公式価格の確認方法</h2>
+  <p>ネットの記事に出てくる価格には、メーカーが発表した「公式価格」と、予想やディーラー見積もりが混ざっています。見分け方はシンプルで、<b>メーカー公式サイトや公式ニュースリリースに価格そのものが書いてあるかどうか</b>です。</p>
+  <p>noteの車記事では、公式ページで価格を確認できた時だけ「公式価格」と書き、確認できない時は「価格はまだ公式発表なし」と明記しています。予想価格を公式のように書くことはしません。</p>
+</section>
+<h2 class="sec" id="note">記事はnoteで読めます</h2>
+<p class="lead">新型車の発表・発売に合わせて「1分でわかる」形式で書いています。就活やガジェットの記事も同じアカウントです。</p>
+<div class="cards">
+  <article class="pcard"><span class="tag">車</span><h3>新車を1分で</h3><p>価格・発売日・見るべきポイントを短くまとめます。公式写真と出典つきです。</p><div class="spacer"></div><p class="price">毎日更新中</p><a class="btn" href="https://note.com/kosensei">noteで車記事を見る</a></article>
+  <article class="pcard"><span class="tag">就活</span><h3>就活テンプレ無料配布</h3><p>企業研究シートやガクチカの型を、コピペで使える形で置いています。</p><div class="spacer"></div><p class="price">登録なし・無料</p><a class="btn" href="index.html">テンプレを見る</a></article>
+</div>
+<div class="faq" id="faq">
+  <h2 class="sec">よくある質問</h2>
+  <details><summary>価格が書いていない記事があるのはなぜ？</summary><p>メーカー公式発表に価格の記載がない時は、予想で書かず「まだ公式発表なし」としています。公式価格が出たら記事に反映します。</p></details>
+  <details><summary>海外の車も紹介していますか？</summary><p>紹介することがありますが、日本で買えるかどうかは必ず書きます。日本導入が未定の車は、その旨を明記します。</p></details>
+  <details><summary>試乗レビューですか？</summary><p>いいえ。公式発表をもとにした情報整理です。乗っていない車の乗り味は書きません。</p></details>
+</div>
+</main>
+
+<footer>
+  <p>理系大学生のノート｜就活・ガジェット・車を正直に分かりやすく<br>
+  <a href="index.html">就活テンプレ</a>／<a href="gadget.html">ガジェット</a>／<a href="car.html">車</a>／無料記事：<a href="https://note.com/kosensei">note「理系大学生のノート」</a></p>
+  <p>※本ページはアフィリエイト広告（PR）を含みます。写真はPexelsの実写写真を使用しています（各写真の下に出典リンク）。</p>
+</footer>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="サイトメニュー">
+    <button class="drawer-close" id="drawerClose" aria-label="メニューを閉じる">×</button>
+    <p class="drawer-title">MENU</p>
+    <a class="dlink" href="index.html">就活テンプレ<small>企業研究・ガクチカ・ES・逆質問のコピペ集</small></a>
+<a class="dlink" href="gadget.html">ガジェット<small>買う前に止める、正直な注意点つき</small></a>
+<a class="dlink" href="car.html" aria-current="page">車<small>新車情報を1分で。公式価格の見分け方も</small></a>
+<a class="dlink" href="https://note.com/kosensei">note<small>理系大学生のノート（毎日更新）</small></a>
+<p class="drawer-note">理系大学生のノートと連動した無料サイトです。就活・ガジェット・車を、正直に分かりやすく。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('burger'),drawer=document.getElementById('drawer'),closeBtn=document.getElementById('drawerClose');
+  if(!btn||!drawer)return;
+  function open(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');btn.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');if(closeBtn)closeBtn.focus();}
+  function close(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');btn.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');btn.focus();}
+  btn.addEventListener('click',function(){drawer.classList.contains('open')?close():open();});
+  if(closeBtn)closeBtn.addEventListener('click',close);
+  drawer.addEventListener('click',function(e){if(e.target===drawer)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('open'))close();});
+})();
+</script>
+
+</body>
+</html>

@@ -104,19 +104,39 @@ section.box{background:var(--card);border:1px solid var(--line);border-radius:16
 .final h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--navy);margin:0 0 8px;font-size:clamp(21px,4.6vw,27px)}
 footer{max-width:900px;margin:auto;padding:0 22px 46px;color:var(--sub);font-size:13px;line-height:1.9}
 footer a{color:var(--green)}
+/* ハンバーガーメニュー（Apple風） */
+.navrow{display:flex;align-items:stretch;background:var(--navy)}
+.navrow nav.topnav{flex:1;min-width:0}
+.burger{flex:none;width:52px;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.18);cursor:pointer;display:grid;place-items:center;padding:0}
+.burger span{display:block;width:20px;height:2px;background:#f3efe4;margin:2.5px 0;border-radius:2px;transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-4.5px) rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:60;background:rgba(20,24,32,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer-panel{position:absolute;top:0;right:0;height:100%;width:min(84vw,340px);background:#141a24;color:#f3efe4;padding:64px 28px 32px;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto}
+.drawer.open .drawer-panel{transform:translateX(0)}
+.drawer-close{position:absolute;top:14px;right:14px;background:transparent;border:0;color:#f3efe4;font-size:26px;line-height:1;padding:10px 14px;cursor:pointer}
+.drawer-title{font-size:12px;letter-spacing:.22em;color:#c9a227;font-weight:800;margin:0 0 14px}
+.drawer a.dlink{display:block;color:#fff;text-decoration:none;font-size:21px;font-weight:800;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.14)}
+.drawer a.dlink small{display:block;font-size:13px;font-weight:400;color:#aeb8c6;margin-top:3px;line-height:1.6}
+.drawer a.dlink[aria-current="page"]{color:#e8c96a}
+.drawer-note{font-size:13px;color:#aeb8c6;margin-top:22px;line-height:1.8}
+body.menu-open{overflow:hidden}
+
 </style>
 </head>
 <body>
 <div class="topwrap">
   <div class="adbar" id="adbar"><span class="prtag">PR</span><span>就活の全体像を掴む1冊『脇役さんの就活攻略書』</span><a href="https://www.amazon.co.jp/dp/4478121796?tag=ryuya0001-22" rel="nofollow sponsored">Amazonで見る</a><button aria-label="広告を閉じる" onclick="document.getElementById('adbar').remove()">×</button></div>
-  <nav class="topnav" aria-label="ページ内ナビ">
+  <div class="navrow"><nav class="topnav" aria-label="ページ内ナビ">
     <a class="brand" href="#top">就活の型テンプレ集</a>
     <a href="#t-sec1">1 企業研究</a>
     <a href="#t-sec2">2 ガクチカ</a>
     <a href="#t-sec3">3 ESチェック</a>
     <a href="#t-sec4">4 逆質問</a>
     <a href="#faq">よくある質問</a>
-  </nav>
+  </nav><button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div>
 </div>
 
 <header class="hero" id="top">
@@ -280,6 +300,30 @@ function copy(id,b){
     setTimeout(function(){b.textContent=label},1600);
   });
 }
+</script>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="サイトメニュー">
+    <button class="drawer-close" id="drawerClose" aria-label="メニューを閉じる">×</button>
+    <p class="drawer-title">MENU</p>
+    <a class="dlink" href="index.html" aria-current="page">就活テンプレ<small>企業研究・ガクチカ・ES・逆質問のコピペ集</small></a>
+<a class="dlink" href="gadget.html">ガジェット<small>買う前に止める、正直な注意点つき</small></a>
+<a class="dlink" href="car.html">車<small>新車情報を1分で。公式価格の見分け方も</small></a>
+<a class="dlink" href="https://note.com/kosensei">note<small>理系大学生のノート（毎日更新）</small></a>
+<p class="drawer-note">理系大学生のノートと連動した無料サイトです。就活・ガジェット・車を、正直に分かりやすく。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('burger'),drawer=document.getElementById('drawer'),closeBtn=document.getElementById('drawerClose');
+  if(!btn||!drawer)return;
+  function open(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');btn.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');if(closeBtn)closeBtn.focus();}
+  function close(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');btn.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');btn.focus();}
+  btn.addEventListener('click',function(){drawer.classList.contains('open')?close():open();});
+  if(closeBtn)closeBtn.addEventListener('click',close);
+  drawer.addEventListener('click',function(e){if(e.target===drawer)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('open'))close();});
+})();
 </script>
 </body>
 </html>
