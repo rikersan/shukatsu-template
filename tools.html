@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>就活の無料ツール｜ES文字数カウンター・ガクチカ型チェック</title>
+<meta name="description" content="理系大学生向け就活の無料ツール。ES文字数カウンター（200字・400字目安つき）と、ガクチカの型チェックリストを登録なしでその場で使えます。入力した文章は外部に送信されません。">
+<link rel="canonical" href="https://rikersan.github.io/shukatsu-template/tools.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="就活の無料ツール｜ES文字数カウンター・ガクチカ型チェック">
+<meta property="og:description" content="貼るだけで文字数が分かるESカウンターと、タップで確認できるガクチカの型チェック。登録なし・無料、入力はこのページの中だけで処理します。">
+<meta property="og:url" content="https://rikersan.github.io/shukatsu-template/tools.html">
+<meta property="og:image" content="https://images.pexels.com/photos/733856/pexels-photo-733856.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"入力した文章は外部に送信されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。入力した文章は外部に送信されません。このページの中だけで処理します。"}},
+{"@type":"Question","name":"文字数は空白や改行を含みますか？","acceptedAnswer":{"@type":"Answer","text":"空白・改行を含む文字数と、除いた文字数の両方を表示します。提出先の数え方に合わせて確認してください。"}},
+{"@type":"Question","name":"無料で使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。登録もログインも要りません。スマホでもそのまま使えます。"}}
+]}
+</script>
+<style>
+:root{--ink:#211e18;--sub:#5b554a;--paper:#f7f2e8;--card:#fffdf8;--navy:#1d2a3a;--gold:#a87b14;--goldbg:#f3e5c3;--line:#e2d7bf;--green:#2e5e4e;--red:#9c3a2b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* 上部固定エリア（PRバー＋ナビ） */
+.topwrap{position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(30,25,10,.12)}
+.adbar{position:relative;background:#c9a227;color:#111;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 46px 9px 14px;font-size:14px;font-weight:700;text-align:center;line-height:1.5}
+.adbar a{color:#111}
+.prtag{background:#111;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;letter-spacing:.1em}
+.adbar button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#111;padding:8px 12px;font-size:17px;cursor:pointer}
+nav.topnav{background:var(--navy);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav.topnav::-webkit-scrollbar{display:none}
+nav.topnav a{flex:none;color:#f3efe4;text-decoration:none;font-size:13.5px;font-weight:700;padding:7px 13px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+nav.topnav a:hover{background:rgba(255,255,255,.14)}
+nav.topnav a.brand{border-color:#c9a227;color:#e8c96a}
+/* ヒーロー：3秒で分かる */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero>img{width:100%;height:min(58vw,440px);object-fit:cover;opacity:.5}
+.hero .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;max-width:900px;margin:auto;padding:26px 22px}
+.kicker{color:#e8c96a;letter-spacing:.2em;font-size:12.5px;font-weight:700}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(30px,7vw,52px);line-height:1.28;margin:6px 0 8px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.hero p{margin:0 0 14px;max-width:36em;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.94);color:var(--navy);font-weight:800;font-size:13.5px;border-radius:999px;padding:6px 14px}
+.hero-cta{display:inline-block;background:#c9a227;color:#111;font-weight:800;text-decoration:none;border-radius:999px;padding:13px 28px;font-size:16px;align-self:flex-start}
+.credit{font-size:11.5px;color:#8a8375;text-align:right;max-width:900px;margin:6px auto 0;padding:0 22px}
+.credit a{color:#8a8375}
+main{max-width:900px;margin:auto;padding:8px 18px 70px}
+.pr{font-size:13px;color:var(--sub)}
+/* 全体像カード */
+.overview{margin:20px 0 6px}
+.overview h2,.faq h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(21px,4.6vw,27px);color:var(--navy);margin:0 0 4px}
+.overview .lead{color:var(--sub);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--gold);background:#fffaf0}
+.card .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
+.card h3{margin:0 0 4px;font-size:18px;color:var(--navy)}
+.card p{margin:0;color:var(--sub);font-size:14px;line-height:1.7}
+.card .go{display:inline-block;margin-top:10px;color:var(--green);font-weight:800;font-size:14px}
+/* セクション */
+section.tpl-sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px;margin:26px 0;scroll-margin-top:118px}
+.sec-head{display:flex;gap:14px;align-items:flex-start}
+.sec-num{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:34px;line-height:1;color:var(--gold);border-bottom:3px solid var(--gold);padding-bottom:4px;flex:none}
+h2.sec-title{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(21px,4.6vw,27px);line-height:1.4;margin:2px 0;color:var(--navy)}
+.what{background:#faf5ea;border-left:4px solid var(--green);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.what b{color:var(--green)}
+.forwho{font-size:14.5px;color:var(--sub);margin:8px 0 0}
+.privacy{background:#f2f6f3;border:1px dashed #9db8ab;border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14.5px;line-height:1.75}
+.privacy b{color:var(--green)}
+.note{border-left:4px solid var(--gold);background:#faf5ea;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0 0}
+/* ツール1：文字数カウンター */
+label.tool-label{display:block;font-weight:800;color:var(--navy);margin:18px 0 8px}
+textarea#esInput{width:100%;min-height:200px;resize:vertical;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:8px;background:repeating-linear-gradient(#fffdf8,#fffdf8 31px,#efe6d2 32px);padding:14px 16px;font:inherit;font-size:16px;line-height:32px;color:var(--ink)}
+textarea#esInput::placeholder{color:#a39a86}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:#faf5ea;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.stat .num{display:block;font-size:30px;font-weight:800;color:var(--navy);line-height:1.25;font-variant-numeric:tabular-nums}
+.stat .unit{font-size:13px;color:var(--sub);font-weight:700}
+.stat .cap{display:block;font-size:12.5px;color:var(--sub);line-height:1.5;margin-top:2px}
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
+@media(max-width:560px){.targets{grid-template-columns:1fr}}
+.target{background:#faf5ea;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.target h3{margin:0 0 4px;font-size:15px;color:var(--navy)}
+.target .diff{margin:0;font-size:17px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.target .diff.over{color:var(--red)}
+.bar{height:10px;background:#ece2cb;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:999px;transition:width .15s}
+.bar i.over{background:var(--red)}
+.tool-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button.copy,button.ghost,a.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:13px 30px;text-decoration:none;cursor:pointer;font:inherit;font-weight:800;font-size:15.5px;min-height:48px}
+button.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+button.copy:active,button.ghost:active,a.btn:active{transform:translateY(1px)}
+/* ツール2：型チェック */
+.checklist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.checklist button{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;background:#faf5ea;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;font-size:15.5px;line-height:1.7;color:var(--ink);cursor:pointer;min-height:48px}
+.checklist button .box{flex:none;width:26px;height:26px;margin-top:2px;border:2px solid var(--gold);border-radius:7px;display:grid;place-items:center;font-weight:900;color:#fff;background:transparent}
+.checklist button[aria-pressed="true"]{background:#f2f6f3;border-color:#9db8ab}
+.checklist button[aria-pressed="true"] .box{background:var(--green);border-color:var(--green)}
+.checklist button small{display:block;color:var(--sub);font-size:13px;line-height:1.6}
+.score{background:var(--goldbg);border-radius:12px;padding:16px 18px;margin:16px 0 0;text-align:center}
+.score .big{display:block;font-size:30px;font-weight:800;color:var(--navy);line-height:1.3;font-variant-numeric:tabular-nums}
+.score p{margin:4px 0 0;color:var(--ink);font-size:15px}
+/* 有料パック・本・FAQ・最終CTA */
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px;margin:26px 0;scroll-margin-top:118px}
+.pack{background:var(--navy)!important;color:#f3efe4;border:none!important}
+.pack h2{color:#fff;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(21px,4.6vw,27px);margin:0 0 8px}
+.pack .lead{color:#cfd6df}
+.pack a.btn{background:#c9a227;color:#111}
+.pack a{color:#e8c96a}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+.faq summary{font-weight:800;cursor:pointer;color:var(--navy);padding:4px 0}
+.faq details p{margin:8px 0 4px;color:var(--sub)}
+.final{text-align:center;background:var(--goldbg);border-radius:16px;padding:30px 22px;margin:26px 0}
+.final h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--navy);margin:0 0 8px;font-size:clamp(21px,4.6vw,27px)}
+footer{max-width:900px;margin:auto;padding:0 22px 46px;color:var(--sub);font-size:13px;line-height:1.9}
+footer a{color:var(--green)}
+/* ハンバーガーメニュー（Apple風） */
+.navrow{display:flex;align-items:stretch;background:var(--navy)}
+.navrow nav.topnav{flex:1;min-width:0}
+.burger{flex:none;width:52px;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.18);cursor:pointer;display:grid;place-items:center;padding:0}
+.burger span{display:block;width:20px;height:2px;background:#f3efe4;margin:2.5px 0;border-radius:2px;transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-4.5px) rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:60;background:rgba(20,24,32,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer-panel{position:absolute;top:0;right:0;height:100%;width:min(84vw,340px);background:#141a24;color:#f3efe4;padding:64px 28px 32px;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto}
+.drawer.open .drawer-panel{transform:translateX(0)}
+.drawer-close{position:absolute;top:14px;right:14px;background:transparent;border:0;color:#f3efe4;font-size:26px;line-height:1;padding:10px 14px;cursor:pointer}
+.drawer-title{font-size:12px;letter-spacing:.22em;color:#c9a227;font-weight:800;margin:0 0 14px}
+.drawer a.dlink{display:block;color:#fff;text-decoration:none;font-size:21px;font-weight:800;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.14)}
+.drawer a.dlink small{display:block;font-size:13px;font-weight:400;color:#aeb8c6;margin-top:3px;line-height:1.6}
+.drawer a.dlink[aria-current="page"]{color:#e8c96a}
+.drawer-note{font-size:13px;color:#aeb8c6;margin-top:22px;line-height:1.8}
+body.menu-open{overflow:hidden}
+</style>
+</head>
+<body>
+<div class="topwrap">
+  <div class="adbar" id="adbar"><span class="prtag">PR</span><span>就活の全体像を掴む1冊『脇役さんの就活攻略書』</span><a href="https://www.amazon.co.jp/dp/4478121796?tag=ryuya0001-22" rel="nofollow sponsored">Amazonで見る</a><button aria-label="広告を閉じる" onclick="document.getElementById('adbar').remove()">×</button></div>
+  <div class="navrow"><nav class="topnav" aria-label="ページ内ナビ">
+    <a class="brand" href="#top">就活の無料ツール</a>
+    <a href="#tool1">1 文字数カウンター</a>
+    <a href="#tool2">2 ガクチカ型チェック</a>
+    <a href="#faq">よくある質問</a>
+  </nav><button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div>
+</div>
+
+<header class="hero" id="top">
+  <img src="https://images.pexels.com/photos/733856/pexels-photo-733856.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750" alt="ノートにペンで書き込む手元とコーヒーカップ（イメージ写真）">
+  <div class="in">
+    <div class="kicker">SHUKATSU FREE TOOLS</div>
+    <h1>就活の無料ツール</h1>
+    <p>ESの文字数を貼るだけで数えて、ガクチカの型をタップで確認。理系大学生の就活・面接対策に、その場で使える2つの道具です。</p>
+    <ul class="chips">
+      <li>全部無料</li><li>登録なし</li><li>スマホで使える</li><li>送信なし</li>
+    </ul>
+    <a class="hero-cta" href="#tool1">文字数を数える ↓</a>
+  </div>
+</header>
+<p class="credit">イメージ写真（製品そのものではありません）／写真：<a href="https://www.pexels.com/photo/733856/">Pexels</a></p>
+
+<main>
+<p class="pr">※本ページはアフィリエイト広告（PR）を含みます。価格は変動するので、リンク先で最新価格を確認してください。このサイトはnote「理系大学生のノート」と連動して、就活・面接対策の型とツールを無料で置いています。</p>
+
+<div class="overview" id="overview">
+  <h2>使えるツールは、この2つ</h2>
+  <p class="lead">どちらもこのページの中で完結します。アプリのインストールも、会員登録も要りません。</p>
+  <div class="cards">
+    <a class="card" href="#tool1"><span class="n">1</span><h3>ES文字数カウンター</h3><p>文章を貼ると、文字数・行数と、200字／400字目安との差がその場で分かります。</p><span class="go">数えてみる →</span></a>
+    <a class="card" href="#tool2"><span class="n">2</span><h3>ガクチカの型チェック</h3><p>5つのチェックをタップするだけ。達成数と、次に直すポイントが分かります。</p><span class="go">チェックする →</span></a>
+  </div>
+  <div class="privacy"><b>安心して使ってください：</b>入力した文章は外部に送信されません。このページの中だけで処理します。ページを閉じれば、入力した内容も残りません。</div>
+</div>
+
+<section class="tpl-sec" id="tool1">
+  <div class="sec-head"><div class="sec-num">1</div><h2 class="sec-title">ES文字数カウンター</h2></div>
+  <div class="what"><b>これ何？</b> ESやガクチカの文章を貼ると、入力しながらリアルタイムで文字数を数えます。200字・400字の目安まで「あと何字か」「何字オーバーか」も同時に出ます。</div>
+  <p class="forwho">こんな人向け：400字に収まっているか、提出前にスマホでさっと確かめたい人。</p>
+
+  <label class="tool-label" for="esInput">ここに文章を貼る／書く</label>
+  <textarea id="esInput" placeholder="例：私は○○に力を入れ、△△という結果を出しました。…" aria-describedby="countNote"></textarea>
+  <p class="pr" id="countNote">入力した文章は外部に送信されません。このページの中だけで処理します。</p>
+
+  <div class="stats" aria-live="polite">
+    <div class="stat"><span class="num" id="countAll">0</span><span class="unit">字</span><span class="cap">空白・改行を含む</span></div>
+    <div class="stat"><span class="num" id="countNoSpace">0</span><span class="unit">字</span><span class="cap">空白・改行を除く</span></div>
+    <div class="stat"><span class="num" id="countLines">0</span><span class="unit">行</span><span class="cap">改行で数えた行数</span></div>
+  </div>
+
+  <div class="targets">
+    <div class="target">
+      <h3>400字目安（空白・改行を含む）</h3>
+      <p class="diff" id="diff400">あと400字</p>
+      <div class="bar" aria-hidden="true"><i id="bar400"></i></div>
+    </div>
+    <div class="target">
+      <h3>200字目安（空白・改行を含む）</h3>
+      <p class="diff" id="diff200">あと200字</p>
+      <div class="bar" aria-hidden="true"><i id="bar200"></i></div>
+    </div>
+  </div>
+
+  <div class="tool-actions">
+    <button class="copy" id="copyInput" type="button">入力した文章をコピーする</button>
+    <button class="ghost" id="clearInput" type="button">消去する</button>
+  </div>
+
+  <p class="note">文字数の数え方は提出先で違うことがあります。「空白・改行を含む／除く」の両方を出しているので、募集要項の指定に合わせて見てください。目安ちょうどでなくても大丈夫。指定の上限を超えていないかが大事です。</p>
+</section>
+
+<section class="tpl-sec" id="tool2">
+  <div class="sec-head"><div class="sec-num">2</div><h2 class="sec-title">ガクチカの型チェック</h2></div>
+  <div class="what"><b>これ何？</b>「学生時代に力を入れたこと」の文章を読み返しながら、当てはまる項目をタップしてください。達成数と、次に直すと効くポイントが出ます。</div>
+  <p class="forwho">こんな人向け：書き終わったけど、型に沿っているか自信がない人。上のカウンターに文章を貼ったまま確認できます。</p>
+
+  <ul class="checklist" id="checklist">
+    <li><button type="button" aria-pressed="false" data-advice="まず1文目を「何に力を入れ、どんな結果か」の結論に書き換えると、読み手が一気に掴めます。"><span class="box" aria-hidden="true"></span><span>結論が1文目にある<small>「私は○○に力を入れ、△△という結果を出しました」から始まっている</small></span></button></li>
+    <li><button type="button" aria-pressed="false" data-advice="人数・期間・回数・改善幅のどれか1つ、数字を入れると説得力が変わります。"><span class="box" aria-hidden="true"></span><span>数字が1つ以上ある<small>人数・期間・回数・改善幅など、大きさが伝わる数字が入っている</small></span></button></li>
+    <li><button type="button" aria-pressed="false" data-advice="「何が壁だったか→自分は何をしたか→どうなったか」の順に並べ直すと、行動が伝わります。"><span class="box" aria-hidden="true"></span><span>課題→行動→結果の流れになっている<small>壁・自分の行動・結果が、この順番で読める</small></span></button></li>
+    <li><button type="button" aria-pressed="false" data-advice="経験から学んだことを1文で書くと、ただの自慢話で終わらなくなります。"><span class="box" aria-hidden="true"></span><span>学びが書いてある<small>この経験から何を学んだかが、自分の言葉で書けている</small></span></button></li>
+    <li><button type="button" aria-pressed="false" data-advice="最後は「頑張ります」ではなく、その力を入社後の仕事でどう使うかで閉じると印象が残ります。"><span class="box" aria-hidden="true"></span><span>入社後の使い道で閉じている<small>最後が「頑張ります」ではなく、仕事での活かし方で終わっている</small></span></button></li>
+  </ul>
+
+  <div class="score" aria-live="polite">
+    <span class="big" id="scoreNum">0 / 5 達成</span>
+    <p id="scoreAdvice">文章を読み返しながら、当てはまる項目をタップしてください。</p>
+  </div>
+
+  <div class="tool-actions">
+    <button class="ghost" id="resetCheck" type="button">チェックをリセットする</button>
+    <a class="btn" href="index.html#t-sec2">ガクチカの型（コピペ本文）を見る</a>
+  </div>
+</section>
+
+<section class="box pack">
+  <h2>記入済み見本と例文がほしい人へ</h2>
+  <p class="lead">このページは数える・確認する道具です。企業研究シートの記入済み見本2社分、ガクチカ例文3題材（400字版＋200字版）、AIに投げる前の材料整理シートは、noteの有料パックにまとめています。500円で、毎週1回内容を追加更新します。</p>
+  <p><a class="btn" href="https://note.com/kosensei/n/n0fece7cfc310">「就活の型」3点パックを見る（500円）</a></p>
+  <p><a href="https://note.com/kosensei">無料記事はこちら（理系大学生のノート）</a></p>
+</section>
+
+<section class="box">
+  <h2 class="sec-title">おすすめの1冊</h2>
+  <p>就活の全体像を掴む本として紹介しているのが『脇役さんの就活攻略書』です。自己分析から面接、内定後までを順番に追えます。</p>
+  <p><a class="btn" href="https://www.amazon.co.jp/dp/4478121796?tag=ryuya0001-22" rel="nofollow sponsored">Amazonで見る</a></p>
+  <p class="pr">価格は変動します。最新価格はリンク先で確認してください。</p>
+</section>
+
+<div class="faq" id="faq" style="scroll-margin-top:118px">
+  <h2>よくある質問</h2>
+  <details><summary>入力した文章は外部に送信されますか？</summary><p>いいえ。入力した文章は外部に送信されません。このページの中だけで処理します。ページを閉じれば、入力した内容も残りません。</p></details>
+  <details><summary>文字数は空白や改行を含みますか？</summary><p>空白・改行を含む文字数と、除いた文字数の両方を表示します。200字・400字目安との差は「空白・改行を含む」方で計算しています。提出先の数え方に合わせて確認してください。</p></details>
+  <details><summary>無料で使えますか？</summary><p>はい。登録もログインも要りません。スマホでもそのまま使えます。</p></details>
+  <details><summary>型チェックで全部に○が付きません</summary><p>全部そろわなくても大丈夫です。特に「結論が1文目にある」と「数字が1つ以上ある」の2つを直すと、読みやすさが大きく変わります。</p></details>
+</div>
+
+<div class="final">
+  <h2>まずは文章を貼って、数えてみてください</h2>
+  <p>400字に収まっているか分かるだけでも、提出前の不安が減ります。</p>
+  <p><a class="btn" href="#tool1">文字数カウンターに戻る</a></p>
+</div>
+</main>
+
+<footer>
+  <p>理系大学生のノート｜就活・面接対策の無料ツール<br>
+  無料記事：<a href="https://note.com/kosensei">note「理系大学生のノート」</a>／有料パック：<a href="https://note.com/kosensei/n/n0fece7cfc310">「就活の型」3点パック</a>／<a href="index.html">就活テンプレ</a></p>
+  <p>※本ページはアフィリエイト広告（PR）を含みます。写真はPexelsの実写写真を使用しています（写真の下に出典リンク）。イメージ写真（製品そのものではありません）。</p>
+  <p>Amazonのアソシエイトとして、理系大学生のノートは適格販売により収入を得ています。</p>
+</footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="サイトメニュー">
+    <button class="drawer-close" id="drawerClose" aria-label="メニューを閉じる">×</button>
+    <p class="drawer-title">MENU</p>
+    <a class="dlink" href="index.html">就活テンプレ<small>企業研究・ガクチカ・ES・逆質問のコピペ集</small></a>
+    <a class="dlink" href="tools.html" aria-current="page">無料ツール<small>ES文字数カウンター・ガクチカ型チェック</small></a>
+    <a class="dlink" href="templates-plus.html">テンプレ追加<small>使える型をもっと増やす追加テンプレ集</small></a>
+    <a class="dlink" href="gadget.html">ガジェット<small>買う前に止める、正直な注意点つき</small></a>
+    <a class="dlink" href="compare-earphones.html">イヤホン比較<small>ワイヤレスイヤホンを注意点つきで比べる</small></a>
+    <a class="dlink" href="car.html">車<small>新車情報を1分で。公式価格の見分け方も</small></a>
+    <a class="dlink" href="https://note.com/kosensei">note<small>理系大学生のノート（毎日更新）</small></a>
+    <p class="drawer-note">理系大学生のノートと連動した無料サイトです。就活・ガジェット・車を、正直に分かりやすく。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ツール1：ES文字数カウンター（このページの中だけで処理。外部送信なし） */
+  var input=document.getElementById('esInput');
+  var countAll=document.getElementById('countAll');
+  var countNoSpace=document.getElementById('countNoSpace');
+  var countLines=document.getElementById('countLines');
+  var diff400=document.getElementById('diff400');
+  var diff200=document.getElementById('diff200');
+  var bar400=document.getElementById('bar400');
+  var bar200=document.getElementById('bar200');
+
+  function chars(s){return Array.from(s).length;}
+
+  function setDiff(el,bar,count,target){
+    var d=target-count;
+    if(d>0){
+      el.textContent='あと'+d+'字';
+      el.classList.remove('over');
+      bar.classList.remove('over');
+    }else if(d===0){
+      el.textContent='ちょうど'+target+'字です';
+      el.classList.remove('over');
+      bar.classList.remove('over');
+    }else{
+      el.textContent=(-d)+'字オーバー';
+      el.classList.add('over');
+      bar.classList.add('over');
+    }
+    bar.style.width=Math.min(100,Math.round(count/target*100))+'%';
+  }
+
+  function updateCount(){
+    var text=input.value;
+    var all=chars(text);
+    var noSpace=chars(text.replace(/[\s　]/g,''));
+    var lines=text===''?0:text.split('\n').length;
+    countAll.textContent=all;
+    countNoSpace.textContent=noSpace;
+    countLines.textContent=lines;
+    setDiff(diff400,bar400,all,400);
+    setDiff(diff200,bar200,all,200);
+  }
+
+  input.addEventListener('input',updateCount);
+  updateCount();
+
+  var copyBtn=document.getElementById('copyInput');
+  copyBtn.addEventListener('click',function(){
+    var label=copyBtn.textContent;
+    if(!input.value){
+      copyBtn.textContent='まず文章を入力してください';
+      setTimeout(function(){copyBtn.textContent=label;},1600);
+      return;
+    }
+    navigator.clipboard.writeText(input.value).then(function(){
+      copyBtn.textContent='コピーしました ✓';
+      setTimeout(function(){copyBtn.textContent=label;},1600);
+    });
+  });
+
+  document.getElementById('clearInput').addEventListener('click',function(){
+    input.value='';
+    updateCount();
+    input.focus();
+  });
+
+  /* ツール2：ガクチカの型チェック */
+  var items=Array.prototype.slice.call(document.querySelectorAll('#checklist button'));
+  var scoreNum=document.getElementById('scoreNum');
+  var scoreAdvice=document.getElementById('scoreAdvice');
+
+  function updateScore(){
+    var done=items.filter(function(b){return b.getAttribute('aria-pressed')==='true';});
+    scoreNum.textContent=done.length+' / '+items.length+' 達成';
+    if(done.length===0){
+      scoreAdvice.textContent='文章を読み返しながら、当てはまる項目をタップしてください。';
+      return;
+    }
+    if(done.length===items.length){
+      scoreAdvice.textContent='型はそろっています。あとは面接で深掘りされても答えられる事実だけか、最後に読み返してください。';
+      return;
+    }
+    var next=items.filter(function(b){return b.getAttribute('aria-pressed')!=='true';})[0];
+    scoreAdvice.textContent='次に直すなら：'+next.getAttribute('data-advice');
+  }
+
+  items.forEach(function(b){
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')==='true';
+      b.setAttribute('aria-pressed',on?'false':'true');
+      b.querySelector('.box').textContent=on?'':'✓';
+      updateScore();
+    });
+  });
+
+  document.getElementById('resetCheck').addEventListener('click',function(){
+    items.forEach(function(b){
+      b.setAttribute('aria-pressed','false');
+      b.querySelector('.box').textContent='';
+    });
+    updateScore();
+  });
+
+  updateScore();
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('burger'),drawer=document.getElementById('drawer'),closeBtn=document.getElementById('drawerClose');
+  if(!btn||!drawer)return;
+  function open(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');btn.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');if(closeBtn)closeBtn.focus();}
+  function close(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');btn.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');btn.focus();}
+  btn.addEventListener('click',function(){drawer.classList.contains('open')?close():open();});
+  if(closeBtn)closeBtn.addEventListener('click',close);
+  drawer.addEventListener('click',function(e){if(e.target===drawer)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('open'))close();});
+})();
+</script>
+</body>
+</html>
