@@ -1,67 +1,219 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>就活の型テンプレ集｜理系大学生のノート</title>
 <meta name="description" content="企業研究シート、ガクチカの型、ESチェックリスト、逆質問リスト。コピペして使える無料テンプレート集。">
 <style>
-body{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f7f5ef;color:#1c1c1c;line-height:1.8}
-header{background:#111;color:#fff;padding:56px 20px}header.in,main{max-width:860px;margin:auto}
-h1{font-family:serif;font-size:clamp(30px,6vw,52px);line-height:1.25;margin:8px 0}
-.gold{color:#c9a227;letter-spacing:.15em;font-size:13px}main{padding:24px 20px 64px}
-section{background:#fff;border:1px solid #e5dfd2;border-radius:16px;padding:24px;margin:20px 0}
-pre{white-space:pre-wrap;background:#faf8f2;border:1px solid #eee3c8;border-radius:12px;padding:16px;font:inherit}
-button,a.btn{display:inline-block;background:#111;color:#fff;border:0;border-radius:999px;padding:10px 18px;text-decoration:none;cursor:pointer;font:inherit}
-.pr{font-size:13px;color:#666}.note{border-left:4px solid #c9a227;padding-left:14px}
-.adbar{position:sticky;top:0;z-index:10;background:#c9a227;color:#111;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 44px 10px 16px;font-size:14px;font-weight:700;text-align:center}
-.adbar a{color:#111;text-decoration:underline}
+:root{
+  --ink:#22201b; --sub:#5c574c; --paper:#f6f1e7; --card:#fffdf8;
+  --navy:#1d2a3a; --gold:#b98a1c; --gold-bg:#f3e5c3; --line:#e3d9c4;
+  --accent:#2e5e4e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+/* 上部PR広告バー */
+.adbar{position:sticky;top:0;z-index:20;background:#c9a227;color:#111;
+  display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+  padding:9px 44px 9px 14px;font-size:14px;font-weight:700;text-align:center;line-height:1.5}
+.adbar a{color:#111}
 .adbar .prtag{background:#111;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;letter-spacing:.1em}
-.adbar button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;color:#111;padding:4px 8px;font-size:16px}
-</style></head><body>
+.adbar button{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  background:transparent;border:0;color:#111;padding:6px 10px;font-size:17px;cursor:pointer}
+/* ヒーロー */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero img{width:100%;height:min(52vw,420px);object-fit:cover;opacity:.55}
+.hero .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  max-width:880px;margin:auto;padding:28px 22px}
+.kicker{color:#e8c96a;letter-spacing:.22em;font-size:12.5px;font-weight:700}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(32px,7vw,54px);
+  line-height:1.25;margin:6px 0 8px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hero p{margin:0;max-width:34em;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.credit{font-size:11.5px;color:#8a8375;text-align:right;max-width:880px;margin:6px auto 0;padding:0 22px}
+.credit a{color:#8a8375}
+main{max-width:880px;margin:auto;padding:10px 18px 70px}
+.pr{font-size:13px;color:var(--sub)}
+/* 目次 */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.toc h2{font-size:15px;margin:0 0 10px;color:var(--navy)}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.toc a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);
+  background:#faf5ea;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:700}
+.toc a:hover{background:var(--gold-bg)}
+.toc .n{background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;flex:none;
+  display:grid;place-items:center;font-size:13px}
+.toc .d{font-weight:400;color:var(--sub);font-size:13.5px}
+/* セクション */
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:26px 24px;margin:26px 0;scroll-margin-top:64px}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.sec-num{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:34px;line-height:1;
+  color:var(--gold);border-bottom:3px solid var(--gold);padding-bottom:4px;flex:none}
+h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(21px,4.6vw,27px);
+  line-height:1.4;margin:2px 0;color:var(--navy)}
+.lead{color:var(--sub);margin:4px 0 16px}
+figure{margin:0 0 18px}
+figure img{border-radius:12px;width:100%;height:min(46vw,300px);object-fit:cover}
+figcaption{font-size:11.5px;color:#8a8375;text-align:right;margin-top:5px}
+figcaption a{color:#8a8375}
+/* 使い方ステップ図 */
+.steps{display:flex;gap:0;align-items:stretch;margin:16px 0;flex-wrap:wrap}
+.step{flex:1 1 140px;background:#faf5ea;border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;font-size:14px;line-height:1.65}
+.step b{display:block;color:var(--accent);font-size:13px;letter-spacing:.06em}
+.arrow{align-self:center;padding:0 7px;color:var(--gold);font-weight:900;font-size:18px}
+@media(max-width:560px){.arrow{transform:rotate(90deg);padding:2px 0;margin:auto}.steps{flex-direction:column}.step{flex:none}}
+/* テンプレ本文（ノート紙風） */
+.tpl{position:relative;background:
+    repeating-linear-gradient(#fffdf8,#fffdf8 31px,#efe6d2 32px);
+  border:1px solid var(--line);border-left:5px solid var(--gold);
+  border-radius:8px;padding:18px 18px 18px 22px;margin:14px 0}
+.tpl pre{margin:0;white-space:pre-wrap;font:inherit;font-size:15.5px;line-height:32px}
+button.copy,a.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:999px;
+  padding:12px 26px;text-decoration:none;cursor:pointer;font:inherit;font-weight:700;font-size:15.5px}
+button.copy:active,a.btn:active{transform:translateY(1px)}
+.note{border-left:4px solid var(--gold);background:#faf5ea;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0 0}
+.pack{background:var(--navy);color:#f3efe4;border:none}
+.pack h2{color:#fff}
+.pack .lead{color:#cfd6df}
+.pack a.btn{background:#c9a227;color:#111}
+.pack a{color:#e8c96a}
+footer{max-width:880px;margin:auto;padding:0 22px 46px;color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
 <div class="adbar" id="adbar"><span class="prtag">PR</span><span>就活の全体像を掴む1冊『脇役さんの就活攻略書』</span><a href="https://www.amazon.co.jp/dp/4478121796?tag=ryuya0001-22" rel="nofollow sponsored">Amazonで見る</a><button aria-label="広告を閉じる" onclick="document.getElementById('adbar').remove()">×</button></div>
-<header><div class="in"><div class="gold">SHUKATSU NO KATA</div><h1>就活の型<br>テンプレ集</h1>
-<p>考え方だけじゃなく、そのままコピペして使える形で置いています。理系大学生の就活・面接対策用。</p></div></header>
+
+<header class="hero">
+  <img src="https://images.pexels.com/photos/733856/pexels-photo-733856.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1260&amp;h=750" alt="ノートにペンで書き込む手元とコーヒーカップ">
+  <div class="in">
+    <div class="kicker">SHUKATSU NO KATA</div>
+    <h1>就活の型<br>テンプレ集</h1>
+    <p>考え方だけじゃなく、そのままコピペして使える形で置いています。理系大学生の就活・面接対策用。</p>
+  </div>
+</header>
+<p class="credit">写真：<a href="https://www.pexels.com/photo/733856/">Pexels</a></p>
+
 <main>
 <p class="pr">※本ページはアフィリエイト広告（PR）を含みます。価格は変動するので、リンク先で最新価格を確認してください。</p>
 
-<section><h2>1. 企業研究シート（空欄）</h2><pre id="t1">
-■ 何を作っている会社か（主力製品・事業を1行で）
+<nav class="toc" aria-label="目次">
+  <h2>このページのテンプレ（タップで移動）</h2>
+  <ol>
+    <li><a href="#t-sec1"><span class="n">1</span>企業研究シート<span class="d">— 会社を1枚で整理する空欄シート</span></a></li>
+    <li><a href="#t-sec2"><span class="n">2</span>ガクチカの型<span class="d">— 400字の骨組み</span></a></li>
+    <li><a href="#t-sec3"><span class="n">3</span>ES提出前チェック<span class="d">— 出す前の5項目</span></a></li>
+    <li><a href="#t-sec4"><span class="n">4</span>逆質問リスト<span class="d">— 面接の最後に聞く質問</span></a></li>
+  </ol>
+</nav>
+
+<section id="t-sec1">
+  <div class="sec-head"><div class="sec-num">1</div><h2>企業研究シート（空欄）</h2></div>
+  <p class="lead">気になる会社を1社ずつ、この順番で埋めていくシートです。</p>
+  <div class="steps" aria-label="使い方">
+    <div class="step"><b>STEP 1 調べる</b>公式サイトと採用ページで「何を作っている会社か」を確認</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>STEP 2 つなぐ</b>強みと、自分の経験との接点を1行で書く</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>STEP 3 疑問にする</b>分からない所は説明会・面接の質問に変える</div>
+  </div>
+  <div class="tpl"><pre id="t1">■ 何を作っている会社か（主力製品・事業を1行で）
 ■ 強み（技術・シェア・顧客との関係）
 ■ 最近の動き（新製品・設備投資・中期計画）
 ■ 自分が関わりたい仕事（設計／開発／生産技術など具体的に）
 ■ 自分の経験との接点（1行）
 ■ 説明会・面接で確かめたい疑問（3つ）
-■ 志望理由の下書き（強み × 関わりたい仕事 × 自分の経験）</pre>
-<button onclick="copy('t1',this)">コピーする</button></section>
+■ 志望理由の下書き（強み × 関わりたい仕事 × 自分の経験）</pre></div>
+  <button class="copy" onclick="copy('t1',this)">コピーする</button>
+</section>
 
-<section><h2>2. ガクチカの型（400字の骨組み）</h2><pre id="t2">私は○○に力を入れ、△△という結果を出しました。
+<section id="t-sec2">
+  <div class="sec-head"><div class="sec-num">2</div><h2>ガクチカの型（400字の骨組み）</h2></div>
+  <p class="lead">「結論 → 問題 → 行動 → 学び → 入社後」の順で書く骨組みです。</p>
+  <figure>
+    <img src="https://images.pexels.com/photos/1925536/pexels-photo-1925536.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1260&amp;h=750" alt="ノートに赤いペンで書き込む手元" loading="lazy">
+    <figcaption>写真：<a href="https://www.pexels.com/photo/1925536/">Pexels</a></figcaption>
+  </figure>
+  <div class="steps" aria-label="文章の流れ">
+    <div class="step"><b>結論</b>何に力を入れ、どんな結果か</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>問題と行動</b>何が壁で、自分は何をしたか</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>学びと入社後</b>得た力を仕事でどう使うか</div>
+  </div>
+  <div class="tpl"><pre id="t2">私は○○に力を入れ、△△という結果を出しました。
 最初は□□という問題がありました。
 そこで◇◇をし、数字で言うと○○まで改善しました。
 この経験から、☆☆の大切さを学びました。
-入社後はこの力を、御社の○○の仕事で活かしたいです。</pre>
-<button onclick="copy('t2',this)">コピーする</button>
-<p class="note">形容詞（頑張った・工夫した）は、動詞と数字に置き換えると読み手が働く姿を想像できます。</p></section>
+入社後はこの力を、御社の○○の仕事で活かしたいです。</pre></div>
+  <button class="copy" onclick="copy('t2',this)">コピーする</button>
+  <p class="note">形容詞（頑張った・工夫した）は、動詞と数字に置き換えると読み手が働く姿を想像できます。</p>
+</section>
 
-<section><h2>3. ES提出前チェック</h2><pre id="t3">□ 結論が1文目にあるか
+<section id="t-sec3">
+  <div class="sec-head"><div class="sec-num">3</div><h2>ES提出前チェック</h2></div>
+  <p class="lead">提出ボタンを押す前に、上から順に5つだけ確認します。</p>
+  <div class="steps" aria-label="チェックの流れ">
+    <div class="step"><b>読む</b>1文目に結論があるか声に出して確認</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>疑う</b>会社名を他社に変えても通らないか</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>閉じる</b>最後は入社後の使い道で終わる</div>
+  </div>
+  <div class="tpl"><pre id="t3">□ 結論が1文目にあるか
 □ 数字が1つ以上入っているか（人数・期間・回数・改善幅）
 □ 会社名を他社に変えても通る文になっていないか
 □ 面接で深掘りされても答えられる事実だけか
-□ 最後が「頑張ります」ではなく、入社後の使い道で閉じているか</pre>
-<button onclick="copy('t3',this)">コピーする</button></section>
+□ 最後が「頑張ります」ではなく、入社後の使い道で閉じているか</pre></div>
+  <button class="copy" onclick="copy('t3',this)">コピーする</button>
+</section>
 
-<section><h2>4. 逆質問リスト</h2><pre id="t4">・入社1〜3年目は、具体的にどんな仕事から任されますか
+<section id="t-sec4">
+  <div class="sec-head"><div class="sec-num">4</div><h2>逆質問リスト</h2></div>
+  <p class="lead">面接の最後、「何か質問はありますか」にそのまま使える質問です。</p>
+  <figure>
+    <img src="https://images.pexels.com/photos/7691728/pexels-photo-7691728.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1260&amp;h=750" alt="面接の場で握手する様子" loading="lazy">
+    <figcaption>写真：<a href="https://www.pexels.com/photo/7691728/">Pexels</a></figcaption>
+  </figure>
+  <div class="tpl"><pre id="t4">・入社1〜3年目は、具体的にどんな仕事から任されますか
 ・配属先はどのように決まりますか
 ・若手のうちに資格取得や研修の支援はありますか
 ・現場で今いちばん力を入れている改善テーマは何ですか
-・活躍している若手に共通する行動はありますか</pre>
-<button onclick="copy('t4',this)">コピーする</button></section>
+・活躍している若手に共通する行動はありますか</pre></div>
+  <button class="copy" onclick="copy('t4',this)">コピーする</button>
+</section>
 
-<section><h2>記入済み見本と例文がほしい人へ</h2>
-<p>企業研究シートの記入済み見本2社分、ガクチカ例文3題材（400字版＋200字版）、AIに投げる前の材料整理シートを、noteの有料パックにまとめています。500円で、毎週1回内容を追加更新します。</p>
-<p><a class="btn" href="https://note.com/kosensei/n/n0fece7cfc310">「就活の型」3点パックを見る</a></p>
-<p><a href="https://note.com/kosensei">無料記事はこちら（理系大学生のノート）</a></p></section>
+<section class="pack">
+  <h2>記入済み見本と例文がほしい人へ</h2>
+  <p class="lead">企業研究シートの記入済み見本2社分、ガクチカ例文3題材（400字版＋200字版）、AIに投げる前の材料整理シートを、noteの有料パックにまとめています。500円で、毎週1回内容を追加更新します。</p>
+  <p><a class="btn" href="https://note.com/kosensei/n/n0fece7cfc310">「就活の型」3点パックを見る</a></p>
+  <p><a href="https://note.com/kosensei">無料記事はこちら（理系大学生のノート）</a></p>
+</section>
 
-<section><h2>おすすめの1冊</h2>
-<p>就活の全体像を掴む本として紹介しているのが『脇役さんの就活攻略書』です。</p>
-<p><a class="btn" href="https://www.amazon.co.jp/dp/4478121796?tag=ryuya0001-22" rel="nofollow sponsored">Amazonで見る</a></p></section>
+<section>
+  <h2>おすすめの1冊</h2>
+  <p>就活の全体像を掴む本として紹介しているのが『脇役さんの就活攻略書』です。</p>
+  <p><a class="btn" href="https://www.amazon.co.jp/dp/4478121796?tag=ryuya0001-22" rel="nofollow sponsored">Amazonで見る</a></p>
+</section>
 </main>
-<script>function copy(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピーする',1600)})}</script>
-</body></html>
+
+<footer>
+  <p>理系大学生のノート｜就活・面接対策の無料テンプレート集。写真はすべてPexelsの実写写真を使用しています。</p>
+</footer>
+
+<script>
+function copy(id,b){
+  navigator.clipboard.writeText(document.getElementById(id).innerText).then(function(){
+    b.textContent='コピーしました';
+    setTimeout(function(){b.textContent='コピーする'},1600);
+  });
+}
+</script>
+</body>
+</html>
